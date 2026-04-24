@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zoey Sports Talk｜揍伊個人品牌頁</title>
+  <title>Zoey Sports Talk｜Zoey個人品牌頁</title>
   <style>
     :root {
       --bg: #080914;
@@ -247,233 +247,62 @@
       font-weight: 900;
     }
 
-    section {
-      width: min(1120px, calc(100% - 32px));
-      margin: 90px auto 0;
+    .mockup-showcase {
+      margin-top: 70px;
+      padding: 22px;
+      border-radius: 36px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
     }
 
-    .section-head {
+    .mockup-showcase img {
+      display: block;
+      width: 100%;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.26);
+    }
+
+    .mockup-caption {
       display: flex;
-      align-items: end;
+      align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-
-    .eyebrow {
-      color: var(--blue);
-      font-size: 14px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    h2 {
-      margin: 8px 0 0;
-      font-size: clamp(30px, 4vw, 48px);
-      line-height: 1.1;
-      letter-spacing: -1px;
-    }
-
-    .section-desc {
-      max-width: 480px;
-      margin: 0;
+      gap: 16px;
+      padding: 18px 8px 2px;
       color: var(--muted);
+      flex-wrap: wrap;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .card {
-      padding: 24px;
-      border-radius: 28px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
-    }
-
-    .card strong {
-      display: block;
+    .mockup-caption b {
+      color: var(--text);
       font-size: 20px;
-      margin: 12px 0 8px;
     }
 
-    .card p {
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .icon {
-      width: 52px;
-      height: 52px;
-      display: grid;
-      place-items: center;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.1);
-      font-size: 26px;
-    }
-
-    .about {
-      display: grid;
-      grid-template-columns: 0.86fr 1.14fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .profile {
-      min-height: 420px;
-      border-radius: 32px;
-      background:
-        linear-gradient(180deg, transparent 0%, rgba(8, 9, 20, 0.82) 100%),
-        url("https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?auto=format&fit=crop&w=900&q=80") center/cover;
-      border: 1px solid var(--line);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .profile-badge {
-      position: absolute;
-      left: 20px;
-      bottom: 20px;
-      right: 20px;
-      padding: 18px;
-      border-radius: 24px;
-      background: rgba(8, 9, 20, 0.72);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(16px);
-    }
-
-    .profile-badge b {
-      display: block;
-      font-size: 24px;
-    }
-
-    .about-text {
-      padding: 30px;
-      border-radius: 32px;
-      background: var(--card-strong);
-      border: 1px solid var(--line);
-    }
-
-    .quote {
-      margin: 22px 0;
-      padding: 20px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, rgba(255, 79, 216, 0.18), rgba(66, 217, 255, 0.12));
-      border: 1px solid var(--line);
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .stats {
+    .personal-info {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       margin-top: 22px;
     }
 
-    .stat {
-      padding: 16px;
-      border-radius: 20px;
+    .info-card {
+      padding: 18px;
+      border-radius: 22px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--line);
     }
 
-    .stat b {
+    .info-card span {
       display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .info-card b {
       color: var(--yellow);
-      font-size: 24px;
-      line-height: 1;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .work-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .work {
-      position: relative;
-      min-height: 260px;
-      padding: 24px;
-      border-radius: 30px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: linear-gradient(135deg, rgba(255, 79, 216, 0.18), rgba(66, 217, 255, 0.1));
-    }
-
-    .work::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at top right, rgba(255, 230, 109, 0.18), transparent 40%);
-      pointer-events: none;
-    }
-
-    .work h3,
-    .work p,
-    .work .chip-row {
-      position: relative;
-      z-index: 1;
-    }
-
-    .work h3 {
-      margin: 0 0 10px;
-      font-size: 26px;
-    }
-
-    .work p {
-      color: var(--muted);
-      max-width: 520px;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .chip {
-      padding: 7px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid var(--line);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .contact {
-      margin-bottom: 80px;
-      padding: 42px;
-      border-radius: 36px;
-      background:
-        linear-gradient(135deg, rgba(255, 79, 216, 0.22), rgba(139, 92, 246, 0.18), rgba(66, 217, 255, 0.14));
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .contact h2 {
-      margin: 0 0 10px;
-    }
-
-    .contact p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 620px;
+      font-size: 22px;
     }
 
     footer {
@@ -519,7 +348,8 @@
 
       .grid,
       .work-list,
-      .stats {
+      .stats,
+      .personal-info {
         grid-template-columns: 1fr;
       }
 
@@ -572,6 +402,14 @@
       </div>
     </header>
 
+    <section class="mockup-showcase" aria-label="Zoey 個人網頁視覺預覽">
+      <img src="/mnt/data/b1176867-c0e8-404a-9178-df2080ad2659.png" alt="Zoey Sports Talk 個人網頁視覺設計，包含柔伊照片與基本資料" />
+      <div class="mockup-caption">
+        <b>Zoey（柔伊）個人首頁視覺</b>
+        <span>生日：3月3日・星座：雙魚座・血型：O型</span>
+      </div>
+    </section>
+
     <section id="about">
       <div class="section-head">
         <div>
@@ -597,6 +435,21 @@
           <p>
             我的頁面適合放個人介紹、每日推薦、作品集、合作邀約，也可以延伸成 Linktree 風格的個人入口頁。
           </p>
+
+          <div class="personal-info">
+            <div class="info-card">
+              <span>生日</span>
+              <b>3月3日</b>
+            </div>
+            <div class="info-card">
+              <span>星座</span>
+              <b>雙魚座</b>
+            </div>
+            <div class="info-card">
+              <span>血型</span>
+              <b>O型</b>
+            </div>
+          </div>
 
           <div class="stats">
             <div class="stat">
