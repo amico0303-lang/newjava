@@ -1,92 +1,695 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>簡單介紹範例</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoey Sports Talk｜揍伊個人品牌頁</title>
   <style>
+    :root {
+      --bg: #080914;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-strong: rgba(255, 255, 255, 0.13);
+      --text: #f7f4ff;
+      --muted: #b9b4cc;
+      --pink: #ff4fd8;
+      --purple: #8b5cf6;
+      --blue: #42d9ff;
+      --yellow: #ffe66d;
+      --line: rgba(255, 255, 255, 0.16);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: Arial, sans-serif;
       margin: 0;
-      padding: 0;
-      background: #f7f8fa;
-      color: #333;
-      line-height: 1.6;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 79, 216, 0.26), transparent 34%),
+        radial-gradient(circle at top right, rgba(66, 217, 255, 0.24), transparent 30%),
+        linear-gradient(135deg, #080914 0%, #11142a 55%, #0b1020 100%);
+      line-height: 1.75;
+      overflow-x: hidden;
     }
-    header {
-      background: #4a90e2;
-      color: white;
-      padding: 24px 16px;
-      text-align: center;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    main {
-      max-width: 900px;
-      margin: 24px auto;
-      padding: 16px;
-      background: white;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-      border-radius: 10px;
+
+    .glow {
+      position: fixed;
+      inset: auto -120px -120px auto;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.42), transparent 68%);
+      filter: blur(4px);
+      pointer-events: none;
+      z-index: 0;
     }
+
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+      box-shadow: 0 0 28px rgba(255, 79, 216, 0.45);
+      font-size: 22px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      width: min(1120px, calc(100% - 32px));
+      margin: 34px auto 0;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      min-height: 640px;
+    }
+
+    .hero-copy {
+      padding: 36px;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid var(--line);
+      color: var(--yellow);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 24px 0 16px;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 0.95;
+      letter-spacing: -3px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--pink), var(--yellow), var(--blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(255, 79, 216, 0.18);
+    }
+
+    .lead {
+      max-width: 620px;
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 1px solid var(--line);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #11142a;
+      background: linear-gradient(90deg, var(--yellow), var(--blue));
+      box-shadow: 0 14px 34px rgba(66, 217, 255, 0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 540px;
+      border-radius: 36px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)),
+        url("https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=1100&q=80") center/cover;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 12%, rgba(8, 9, 20, 0.12) 40%, rgba(8, 9, 20, 0.88) 100%);
+    }
+
+    .score-ticket {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      z-index: 1;
+      padding: 22px;
+      border-radius: 28px;
+      background: rgba(8, 9, 20, 0.72);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .ticket-title {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .ticket-pick {
+      margin-top: 14px;
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 14px;
+      color: #11142a;
+      background: var(--yellow);
+      font-weight: 900;
+    }
+
+    section {
+      width: min(1120px, calc(100% - 32px));
+      margin: 90px auto 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
     h2 {
-      color: #333;
-      margin-top: 32px;
+      margin: 8px 0 0;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -1px;
     }
-    .example {
-      background: #f2f8ff;
-      border-left: 4px solid #4a90e2;
-      padding: 16px;
-      margin: 16px 0;
-      border-radius: 8px;
+
+    .section-desc {
+      max-width: 480px;
+      margin: 0;
+      color: var(--muted);
     }
-    code {
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+      border-radius: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+    }
+
+    .card strong {
       display: block;
-      white-space: pre-wrap;
-      background: #eef5ff;
-      padding: 12px;
-      border-radius: 6px;
-      margin: 12px 0;
-      color: #0b3861;
+      font-size: 20px;
+      margin: 12px 0 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 26px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .profile {
+      min-height: 420px;
+      border-radius: 32px;
+      background:
+        linear-gradient(180deg, transparent 0%, rgba(8, 9, 20, 0.82) 100%),
+        url("https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?auto=format&fit=crop&w=900&q=80") center/cover;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .profile-badge {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      right: 20px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(8, 9, 20, 0.72);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .profile-badge b {
+      display: block;
+      font-size: 24px;
+    }
+
+    .about-text {
+      padding: 30px;
+      border-radius: 32px;
+      background: var(--card-strong);
+      border: 1px solid var(--line);
+    }
+
+    .quote {
+      margin: 22px 0;
+      padding: 20px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255, 79, 216, 0.18), rgba(66, 217, 255, 0.12));
+      border: 1px solid var(--line);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line);
+    }
+
+    .stat b {
+      display: block;
+      color: var(--yellow);
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .work-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .work {
+      position: relative;
+      min-height: 260px;
+      padding: 24px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(255, 79, 216, 0.18), rgba(66, 217, 255, 0.1));
+    }
+
+    .work::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 230, 109, 0.18), transparent 40%);
+      pointer-events: none;
+    }
+
+    .work h3,
+    .work p,
+    .work .chip-row {
+      position: relative;
+      z-index: 1;
+    }
+
+    .work h3 {
+      margin: 0 0 10px;
+      font-size: 26px;
+    }
+
+    .work p {
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .contact {
+      margin-bottom: 80px;
+      padding: 42px;
+      border-radius: 36px;
+      background:
+        linear-gradient(135deg, rgba(255, 79, 216, 0.22), rgba(139, 92, 246, 0.18), rgba(66, 217, 255, 0.14));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .contact h2 {
+      margin: 0 0 10px;
+    }
+
+    .contact p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    footer {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto 34px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    @media (max-width: 880px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero,
+      .about,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-copy {
+        padding: 26px;
+      }
+
+      .hero-card {
+        min-height: 430px;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .grid,
+      .work-list,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .contact {
+        padding: 28px;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>歡迎來到範例介紹頁面</h1>
-    <p>這是美美一個簡單的網頁範例，示範如何建立介紹內容與基本區塊。</p>
-  </header>
-  <main>
-    <section>
-      <h2>關於這個頁面</h2>
-      <p>這個頁面包含以下內容：</p>
-      <ul>
-        <li>頁面標題與說明</li>
-        <li>簡單介紹段落</li>
-        <li>HTML 範例區塊</li>
-      </ul>
+  <div class="glow"></div>
+
+  <div class="page">
+    <nav>
+      <a href="#top" class="brand" aria-label="Zoey Sports Talk 首頁">
+        <span class="brand-mark">Z</span>
+        <span>Zoey Sports Talk</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#about">關於我</a>
+        <a href="#services">內容服務</a>
+        <a href="#works">作品風格</a>
+        <a href="#contact">聯絡我</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="hero-copy">
+        <span class="tag">🔱 NBA・MLB・網球賽事觀察</span>
+        <h1>我是揍伊，<br><span class="gradient-text">因為失戀開始看比賽。</span></h1>
+        <p class="lead">
+          從賽前數據、盤口觀察到可愛又有態度的社群文案，我把每一場比賽變成大家都聽得懂、看得進去、也想一起討論的故事。
+        </p>
+        <div class="cta-row">
+          <a href="#works" class="btn btn-primary">看我的風格 ✨</a>
+          <a href="#contact" class="btn btn-secondary">加入討論群</a>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-label="運動場館風格圖片">
+        <div class="score-ticket">
+          <div class="ticket-top">
+            <span>Tonight's Pick</span>
+            <span>GMT+8</span>
+          </div>
+          <div class="ticket-title">把冰冷數據，說成有溫度的賽事故事。</div>
+          <div class="ticket-pick">推薦：理性分析 × 可愛語氣</div>
+        </div>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">About Zoey</div>
+          <h2>我的個人風格</h2>
+        </div>
+        <p class="section-desc">我喜歡把賽事拆成「數據、故事、情緒、盤口」四個角度，做成短影音、社群圖文與賽前推薦。</p>
+      </div>
+
+      <div class="about">
+        <div class="profile">
+          <div class="profile-badge">
+            <b>Zoey Zoey</b>
+            <span>Sports Talk Creator｜賽事內容企劃</span>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <p>
+            大家好我是Zoey，因為失戀開始看比賽，現在有討論群歡迎加入跟我聊球！我擅長把 NBA、MLB、網球賽事整理成清楚、有節奏、適合社群觀看的內容。
+          </p>
+          <div class="quote">「不是只看誰強，而是看這場比賽為什麼值得下注、值得討論、值得期待。」</div>
+          <p>
+            我的頁面適合放個人介紹、每日推薦、作品集、合作邀約，也可以延伸成 Linktree 風格的個人入口頁。
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <b>NBA</b>
+              <span>賽前分析 / 傷兵 / 盤口</span>
+            </div>
+            <div class="stat">
+              <b>MLB</b>
+              <span>先發投手 / 場地 / 打線</span>
+            </div>
+            <div class="stat">
+              <b>ATP</b>
+              <span>勝率 / 讓局 / 賽事節奏</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="example">
-      <h2>介紹範例</h2>
-      <p>這裡是一個簡單的文字介紹範例，可用於說明專案、作品或個人簡介。</p>
-      <p><strong>範例內容：</strong>我們是一個致力於提供優質網頁範例與教學的團隊，歡迎你在這裡快速建立你的第一個 HTML 網頁。</p>
+    <section id="services">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">What I Do</div>
+          <h2>我可以放在網站上的內容</h2>
+        </div>
+        <p class="section-desc">這些區塊可以依照你之後的需求，改成真實連結、作品圖片、每日推薦或付費社群入口。</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="icon">📊</div>
+          <strong>賽事數據整理</strong>
+          <p>整理近期戰績、投手狀態、攻防效率、傷兵資訊與盤口方向，讓觀眾快速抓到重點。</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">🎙️</div>
+          <strong>短影音口播文案</strong>
+          <p>用可愛、活潑、有故事感的語氣，把比賽變成容易朗讀也容易吸收的內容。</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">🌟</div>
+          <strong>賽事預測視覺</strong>
+          <p>製作 Zoey NBA、Zoey MLB、網球賽事推薦圖，讓社群版面更有一致品牌感。</p>
+        </article>
+      </div>
     </section>
 
-    <section>
-      <h2>HTML 範例區</h2>
-      <p>以下是 HTML 內容範例，可直接複製並貼到你的專案中：</p>
-      <code>&lt;h1&gt;歡迎&lt;/h1&gt;
-&lt;p&gt;這是一個簡單的介紹頁面範例。&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;快速上手&lt;/li&gt;
-  &lt;li&gt;清晰結構&lt;/li&gt;
-  &lt;li&gt;易於修改&lt;/li&gt;
-&lt;/ul&gt;</code>
+    <section id="works">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Portfolio Style</div>
+          <h2>作品風格展示</h2>
+        </div>
+        <p class="section-desc">這裡先用文字卡片示範，之後可以換成你的真實圖片、影片連結或每日賽事推薦。</p>
+      </div>
+
+      <div class="work-list">
+        <article class="work">
+          <h3>🔱 Zoey NBA</h3>
+          <p>聚焦賽前傷兵、近況、讓分與大小分，用精簡但有情緒的方式做出每日推薦。</p>
+          <div class="chip-row">
+            <span class="chip">傷兵查證</span>
+            <span class="chip">讓分盤</span>
+            <span class="chip">近10場狀態</span>
+          </div>
+        </article>
+
+        <article class="work">
+          <h3>🌟 Zoey MLB</h3>
+          <p>從先發投手、牛棚消耗、打線近況與主客場條件切入，做出更有邏輯的賽前觀點。</p>
+          <div class="chip-row">
+            <span class="chip">先發投手</span>
+            <span class="chip">獨贏</span>
+            <span class="chip">讓分 -1.5</span>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section>
-      <h2>如何使用</h2>
-      <p>將此檔案儲存為 <code>index.html</code>，然後在瀏覽器中開啟即可檢視。你也可以將它放到任何靜態網站伺服器上使用。</p>
+    <section class="contact" id="contact">
+      <div>
+        <h2>想一起聊球嗎？</h2>
+        <p>這裡可以放你的 LINE、Instagram、Threads、合作信箱或社群連結。把連結換成你的真實網址，就能變成個人品牌首頁。</p>
+      </div>
+      <a href="#" class="btn btn-primary">加入 Zoey 討論群</a>
     </section>
-  </main>
+
+    <footer>
+      <span>© 2026 Zoey Sports Talk. All rights reserved.</span>
+      <span>Designed for 美美 / 揍伊</span>
+    </footer>
+  </div>
 </body>
 </html>
